@@ -1,0 +1,42 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "OctoPrint-CustomBackground"
+version = "1.2.0"
+description = "Simple plugin that replaces the temperature graph's background image."
+authors = [
+    { name = "jneilliii", email = "jneilliii+octoprint@gmail.com" },
+]
+requires-python = ">=3.7,<4"
+dependencies = []
+dynamic = [
+    "license",
+]
+
+[project.entry-points."octoprint.plugin"]
+custombackground = "octoprint_custombackground"
+
+[project.urls]
+Homepage = "https://github.com/jneilliii/OctoPrint-CustomBackground"
+
+[project.optional-dependencies]
+develop = [
+    "go-task-bin",
+]
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = [
+    "octoprint_custombackground",
+    "octoprint_custombackground.*",
+]

@@ -5,6 +5,7 @@ import os
 import octoprint.filemanager
 import octoprint.filemanager.util
 import datetime
+from octoprint.access.permissions import Permissions
 
 class custombackground(octoprint.plugin.AssetPlugin,
 				octoprint.plugin.TemplatePlugin,
@@ -32,6 +33,9 @@ class custombackground(octoprint.plugin.AssetPlugin,
 				self._settings.set(["uploaded_url"], new_background_url)
 
 	##-- Template mixin
+	def is_template_autoescaped(self):
+		return True
+
 	def get_template_configs(self):
 		return [dict(type="settings",custom_bindings=True)]
 
@@ -70,12 +74,17 @@ class custombackground(octoprint.plugin.AssetPlugin,
 		
 	##~~ Routes hook
 	def route_hook(self, server_routes, *args, **kwargs):
-		from octoprint.server.util.tornado import LargeResponseHandler, UrlProxyHandler, path_validation_factory
+		from octoprint.server import app
+		from octoprint.server.util.tornado import LargeResponseHandler, UrlProxyHandler, path_validation_factory, access_validation_factory
 		from octoprint.util import is_hidden_path
+		from octoprint.server.util.flask import permission_validator
 		return [
-				(r"/custom/(.*)", LargeResponseHandler, dict(path=self.get_plugin_data_folder(),
-																as_attachment=True,
-																path_validation=path_validation_factory(lambda path: not is_hidden_path(path),status_code=404)))
+				(r"/custom/(.*)", LargeResponseHandler, {'path': self.get_plugin_data_folder(), 'as_attachment': True,
+                                                         'path_validation': path_validation_factory(
+                                                             lambda path: not is_hidden_path(path), status_code=404),
+                                                         'access_validation': access_validation_factory(app,
+                                                                                                        permission_validator,
+                                                                                                        Permissions.STATUS)})
 				]
 		
 	##~~ Softwareupdate hook
@@ -94,13 +103,13 @@ class custombackground(octoprint.plugin.AssetPlugin,
 				repo="OctoPrint-CustomBackground",
 				current=self._plugin_version,
 				stable_branch=dict(
-					name="Stable", branch="master", comittish=["master"]
+					name="Stable", branch="master", commitish=["master"]
 				),
 				prerelease_branches=[
 					dict(
 						name="Release Candidate",
 						branch="rc",
-						comittish=["rc", "master"],
+						commitish=["rc", "master"],
 					)
 				],
 

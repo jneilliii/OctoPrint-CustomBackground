@@ -1,0 +1,16 @@
+MANIFEST.in
+README.md
+pyproject.toml
+setup.py
+OctoPrint_CustomBackground.egg-info/PKG-INFO
+OctoPrint_CustomBackground.egg-info/SOURCES.txt
+OctoPrint_CustomBackground.egg-info/dependency_links.txt
+OctoPrint_CustomBackground.egg-info/entry_points.txt
+OctoPrint_CustomBackground.egg-info/requires.txt
+OctoPrint_CustomBackground.egg-info/top_level.txt
+octoprint_custombackground/__init__.py
+octoprint_custombackground/static/img/jneilliii.png
+octoprint_custombackground/static/img/ocotoprint-gray-10.png
+octoprint_custombackground/static/img/ocotoprint-transparent.png
+octoprint_custombackground/static/js/custombackground.js
+octoprint_custombackground/templates/custombackground_settings.jinja2
